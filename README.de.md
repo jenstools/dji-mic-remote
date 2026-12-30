@@ -2,7 +2,7 @@
 
 **[Mac-App herunterladen](https://github.com/jenstools/dji-mic-remote/releases/download/v1.5/Mic-Remote-1.5-macOS-arm64.zip)** · [Version 1.5 und Prüfsumme](https://github.com/jenstools/dji-mic-remote/releases/tag/v1.5) · [Drei praktische Arbeitsabläufe](Mit-dem-Mikro-arbeiten.md) · [English](README.md)
 
-Privates Backup der App für Macs mit Apple Silicon ab macOS 13 vom 30. Dezember 2026. Mit dem DJI Mic 2 kannst du unter anderem in ChatGPT, Claude, Codex und Texteditoren diktieren. Die App verarbeitet mit **TinyASR · DE** deutsche Sprache lokal. Das Modell ist im App-Paket enthalten.
+Mit dem DJI Mic 2 kannst du direkt in ChatGPT, Claude, Codex und Texteditoren diktieren. **TinyASR · DE** verarbeitet deutsche Sprache lokal auf deinem Mac. Das Modell ist im Download enthalten. Du brauchst einen Mac mit Apple Silicon und macOS 13 oder neuer.
 
 ## Auf einem Mac wiederherstellen
 
@@ -10,7 +10,7 @@ Privates Backup der App für Macs mit Apple Silicon ab macOS 13 vom 30. Dezember
 2. **Mic Remote.app** in den Ordner **Programme** ziehen. Die Kopie ist lokal signiert und nicht von Apple notarisiert. Sollte macOS sie blockieren, lässt sich die App mit der Anleitung unten aus diesem Repository lokal bauen.
 3. Ein als Laufwerk verbundenes DJI Mic 2 auswerfen und das USB-Kabel abziehen. Den Empfänger ausgeschaltet lassen. Leuchtet der Sender grün, **Record** drei Sekunden gedrückt halten. Dann **Link** zwei Sekunden halten, bis die LED schnell blau blinkt. In den Bluetooth-Einstellungen des Mac mit **DJI-MIC2** verbinden. Die LED leuchtet dann durchgehend blau. Der Mac sollte seine normalen Lautsprecher und sein bisheriges Standardmikrofon weiterverwenden.
 4. App starten, **Connect Mic 2** wählen und auf **Controls ready** warten. Für Deutsch unter **Dictation → TinyASR · DE** auswählen. **Use in apps** ist der Live-Modus. In **Practice** bleibt das Diktat im Fenster.
-5. Bluetooth und für das Einfügen in andere Apps die von macOS erfragte Bedienungshilfen-Freigabe erteilen. Auf diesem Mac war sie unter **Datenschutz & Sicherheit → Umgehen von Schutzfunktionen für System und Apps → + → Zuletzt angefordert** zu finden. Diese Freigabe erlaubt weitreichende Steuerung des Mac. Nur der selbst geprüften App erteilen. **Accessibility allowed** bestätigt die Freigabe.
+5. Bluetooth und für das Einfügen in andere Apps die von macOS erfragte Bedienungshilfen-Freigabe erteilen. Je nach macOS-Version findest du sie unter **Datenschutz & Sicherheit → Bedienungshilfen** oder unter **Datenschutz & Sicherheit → Umgehen von Schutzfunktionen für System und Apps → + → Zuletzt angefordert**. Diese Freigabe erlaubt weitreichende Steuerung des Mac. Nur der selbst geprüften App erteilen. **Accessibility allowed** bestätigt die Freigabe.
 6. Für den Autostart in **Systemeinstellungen → Allgemein → Anmeldeobjekte → Bei der Anmeldung öffnen** die installierte App hinzufügen. Der Autostart öffnet die App. Nach dem Einschalten des Senders bleibt **Connect Mic 2** nötig.
 
 Beim ersten Test ein leeres TextEdit-Dokument verwenden. **Record** drücken, einen Satz sprechen, **Record** erneut drücken, den Text abwarten und kurz **Power** drücken. Das sollte die letzte Bearbeitung zurücknehmen. Im Terminal vor **Link** den Text prüfen, da Return dort einen Befehl ausführen kann.
@@ -31,7 +31,7 @@ Bei einer Bluetooth-Störung mit der Meldung **MTU 666** den Sender ausschalten,
 
 Der Quellstand enthält die Dateien aus dem Quellarchiv der installierten App sowie den für den Build nötigen TinyASR-Code, die komprimierten Modelle und das App-Symbol. Es sind keine Git-Submodule und keine zusätzlichen Modell-Downloads für TinyASR erforderlich.
 
-Für den Build werden Apple Silicon, macOS, die Apple Command Line Tools mit Swift sowie Rust mit Cargo ab 1.87 benötigt. Getestete Entwicklungsumgebung war ein M4 Max mit Swift 6.1.2. In einem Terminal im ausgecheckten Projektverzeichnis ausführen.
+Für den Build werden Apple Silicon, macOS, die Apple Command Line Tools mit Swift sowie Rust mit Cargo ab 1.87 benötigt. Der Build wurde mit Swift 6.1.2 getestet. Im Terminal im ausgecheckten Projektverzeichnis ausführen.
 
 ```bash
 ./test.command
@@ -42,10 +42,10 @@ Der zweite Befehl erstellt ein neues App-Paket unter `dist/restore.XXXXXXXX/Mic 
 
 ## Umfang des Backups
 
-- Der Release enthält die installierte App 1.5 mit TinyASR, Spracherkennung für Deutsch, Hilfetexten und Lizenzen. Die Prüfsumme für das ZIP steht im Release unter **SHA256SUMS.txt**.
+- Der Release enthält die App 1.5 mit TinyASR, Spracherkennung für Deutsch, Hilfetexten und Lizenzen. Für das öffentliche ZIP wurden lokale Debug-Pfade entfernt und die App erneut signiert. Die Prüfsumme steht im Release unter **SHA256SUMS.txt**.
 - Optionales **Whisper** nutzt ein separat installiertes `/opt/homebrew/bin/whisper-cli` und eine lokale Modelldatei. Die [unterstützten Pfade](MicBridge/Sources/MicRemote/LocalSpeech.swift) stehen im Quellcode. **FluidVoice** benötigt eine eigene Installation und Konfiguration mit BlackHole 2ch. Diese externen Installationen gehören nicht zum Backup.
 - Freigaben, Bluetooth-Kopplung, Autostart, geänderte Tastenbelegungen, weitere persönliche Einstellungen und Nutzungsstatistiken bleiben auf dem jeweiligen Mac. Es werden keine persönlichen Audioaufnahmen, Diktate oder Diagnosedaten mitgesichert.
-- Das optionale Werkzeug [tools/routes.swift](tools/routes.swift) zeigt die Audiogeräte an. Mit `--restore` würde es ausschließlich DJI-Standardgeräte auf die ursprünglich verwendeten Geräte RØDE NT1 5th Gen und MacBook Pro-Lautsprecher umstellen, sofern diese eindeutig verfügbar sind. Die App startet es nicht.
+- Das optionale Werkzeug [tools/routes.swift](tools/routes.swift) zeigt die Audiogeräte an. Mit `--restore` stellt es DJI-Standardgeräte auf die im Skript angegebenen Geräte um, sofern diese eindeutig verfügbar sind. Prüfe deshalb zuerst die Gerätenamen im Skript. Die App startet es nicht.
 - Dieses Repository sichert einen Versionsstand. Spätere Änderungen müssen erneut mit Git übertragen werden. Ein neuer App-Release erfordert ein neu gepacktes ZIP und eine neue Prüfsumme.
 
 ## Herkunft und Lizenzen
