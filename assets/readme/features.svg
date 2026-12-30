@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="222" viewBox="0 0 1080 222" role="img" aria-labelledby="name">
+  <title id="name">Custom shortcuts, weekly usage charts, and transmitter battery alerts</title>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#151b1f"/>
+      <stop offset="1" stop-color="#050809"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".2" y2="1">
+      <stop stop-color="#808d92"/>
+      <stop offset=".46" stop-color="#35434b"/>
+      <stop offset="1" stop-color="#101518"/>
+    </linearGradient>
+    <linearGradient id="key" x2=".05" y2="1">
+      <stop stop-color="#383e43"/>
+      <stop offset="1" stop-color="#1b2024"/>
+    </linearGradient>
+    <linearGradient id="mint" x1=".2" y1="0" x2=".25" y2="1">
+      <stop stop-color="#8fffe4"/>
+      <stop offset=".4" stop-color="#43f7cd"/>
+      <stop offset="1" stop-color="#15c4aa"/>
+    </linearGradient>
+    <linearGradient id="split" x2="0" y2="1">
+      <stop stop-color="#202529"/>
+      <stop offset=".5" stop-color="#374143"/>
+      <stop offset="1" stop-color="#171d20"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#01f6b6" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#01f6b6" stop-opacity="0"/>
+    </radialGradient>
+    <g id="cap">
+      <rect x="-3" y="1" width="80" height="84" rx="18" fill="#010302"/>
+      <rect y="6" width="74" height="76" rx="16" fill="#2b3033"/>
+      <rect width="74" height="74" rx="16" fill="url(#edge)"/>
+      <rect x="1.7" y="1.7" width="70.6" height="70.6" rx="14.3" fill="url(#key)"/>
+    </g>
+  </defs>
+  <rect width="1080" height="222" fill="url(#background)"/>
+  <path d="M360 28v166M720 28v166" stroke="url(#split)" stroke-width="1.6"/>
+  <g transform="translate(97 43)">
+    <use href="#cap"/>
+    <use href="#cap" x="92"/>
+    <path d="M28 28h18v18H28zM28 28v-8a8 8 0 1 0-8 8zm18 0h8a8 8 0 1 0-8-8zm0 18v8a8 8 0 1 0 8-8zm-18 0h-8a8 8 0 1 0 8 8z" fill="none" stroke="#55f7d1" stroke-width="3.6"/>
+    <path d="M116 22h25l-25 30h25" fill="none" stroke="#ecf8f6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="540" cy="89" rx="140" ry="89" fill="url(#bloom)"/>
+  <g fill="url(#mint)">
+    <rect x="449" y="92" width="20" height="30" rx="5"/>
+    <rect x="476" y="62" width="20" height="60" rx="5"/>
+    <rect x="503" y="77" width="20" height="45" rx="5"/>
+    <rect x="530" y="42" width="20" height="80" rx="5"/>
+    <rect x="557" y="86" width="20" height="36" rx="5"/>
+    <rect x="584" y="53" width="20" height="69" rx="5"/>
+    <rect x="611" y="72" width="20" height="50" rx="5"/>
+  </g>
+  <ellipse cx="900" cy="83" rx="139" ry="88" fill="url(#bloom)"/>
+  <g transform="translate(820 44)">
+    <rect x="156" y="23" width="12" height="29" rx="6" fill="#687c81"/>
+    <rect x="-4" y="-2" width="159" height="80" rx="20" fill="#091212" stroke="#6b7b7f" stroke-width="3"/>
+    <g fill="url(#mint)">
+      <rect x="5" y="7" width="32" height="62" rx="10"/>
+      <rect x="41" y="7" width="32" height="62" rx="5"/>
+      <rect x="77" y="7" width="32" height="62" rx="5"/>
+      <rect x="113" y="7" width="33" height="62" rx="10" fill="#203233"/>
+    </g>
+  </g>
+  <g fill="#f3f8fa" font-size="29" letter-spacing="-.65" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="180" y="180">Your shortcuts</text>
+    <text x="540" y="180">Weekly stats</text>
+    <text x="900" y="180">Battery alerts</text>
+  </g>
+</svg>

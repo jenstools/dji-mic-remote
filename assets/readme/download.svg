@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="254" height="50" viewBox="0 0 254 50" role="img" aria-labelledby="name">
+  <title id="name">Download Mic Remote 1.5 for Mac</title>
+  <defs>
+    <linearGradient id="mint" x1="0" x2="0.7" y1="0" y2="1">
+      <stop stop-color="#87ffe4"/>
+      <stop offset="1" stop-color="#38edc5"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="253" height="49" rx="14" fill="url(#mint)" stroke="#13b99a"/>
+  <g fill="#071d1c" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <path d="M29 14.5V28m-5.3-5.4 5.3 5.5 5.3-5.5M20 28v3.5q0 2.5 2.5 2.5h13q2.5 0 2.5-2.5V28" stroke="#071d1c" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="118" y="31" font-size="16.5" font-weight="700" letter-spacing="-.4" text-anchor="middle">Download for Mac</text>
+    <path d="M196.5 14V36" stroke="#169d86" opacity=".65"/>
+    <text x="224" y="30" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="600">v1.5</text>
+  </g>
+</svg>

@@ -1,55 +1,138 @@
-# Mic Remote für DJI Mic 2
+<p align="center">
+  <img src="assets/readme/mic-remote.png" width="100%" alt="Mic Remote for DJI Mic 2 and macOS. Your mic has an Enter key.">
+</p>
 
-**[Mac-App herunterladen](https://github.com/jenstools/dji-mic-remote/releases/download/v1.5/Mic-Remote-1.5-macOS-arm64.zip)** · [Version 1.5 und Prüfsumme](https://github.com/jenstools/dji-mic-remote/releases/tag/v1.5) · [Drei praktische Arbeitsabläufe](Mit-dem-Mikro-arbeiten.md)
+<p align="center">
+  <strong>For people who think better on their feet.</strong><br>
+  Clip on a DJI Mic 2. Turn a lap around the room into a prompt for ChatGPT, Claude, or Codex.
+</p>
 
-Privates Backup der Mac-App für Apple Silicon vom 30. Dezember 2026. Über das DJI Mic 2 kannst du unter anderem in ChatGPT, Claude, Codex und Texteditoren diktieren. Die App verarbeitet mit **TinyASR · DE** deutsche Sprache lokal. Das Modell ist im App-Paket enthalten.
+<p align="center">
+  <a href="https://github.com/jenstools/dji-mic-remote/releases/download/v1.5/Mic-Remote-1.5-macOS-arm64.zip"><img src="assets/readme/download.svg" width="254" height="50" alt="Download Mic Remote 1.5 for Mac (ZIP)"></a><br>
+  <sub>macOS 13+ &nbsp;·&nbsp; Apple silicon &nbsp;·&nbsp; Offline German dictation</sub>
+</p>
 
-## Auf einem Mac wiederherstellen
+<p align="center">
+  <a href="#quick-start">Setup</a> &nbsp;·&nbsp;
+  <a href="#build-from-source">Build</a> &nbsp;·&nbsp;
+  <a href="https://github.com/jenstools/dji-mic-remote/releases/tag/v1.5">Release</a> &nbsp;·&nbsp;
+  <a href="README.de.md">Deutsch</a>
+</p>
 
-1. Bei GitHub als berechtigter Nutzer anmelden. Die [App als ZIP](https://github.com/jenstools/dji-mic-remote/releases/download/v1.5/Mic-Remote-1.5-macOS-arm64.zip) herunterladen und entpacken. Eine laufende Mic Remote vorher mit **Disconnect** vom Sender trennen und beenden. Bei einer vorhandenen neueren Version zuerst deren Stand sichern.
-2. **Mic Remote.app** in den Ordner **Programme** ziehen. Die Kopie ist lokal signiert und nicht von Apple notarisiert. Sollte macOS sie blockieren, lässt sich die App mit der Anleitung unten aus diesem Repository lokal bauen.
-3. Das DJI Mic 2 ohne USB-Kabel mit dem Mac per Bluetooth verbinden. Den Empfänger ausgeschaltet lassen. Der Mac sollte seine normalen Lautsprecher und sein bisheriges Standardmikrofon weiterverwenden.
-4. App starten, **Connect Mic 2** wählen und auf **Controls ready** warten. Für Deutsch unter **Dictation → TinyASR · DE** auswählen. **Use in apps** ist der Live-Modus. In **Practice** bleibt das Diktat im Fenster.
-5. Bluetooth und für das Einfügen in andere Apps die von macOS erfragte Bedienungshilfen-Freigabe erteilen. Auf diesem Mac war sie unter **Datenschutz & Sicherheit → Umgehen von Schutzfunktionen für System und Apps → + → Zuletzt angefordert** zu finden. Diese Freigabe erlaubt weitreichende Steuerung des Mac. Nur der selbst geprüften App erteilen. **Accessibility allowed** bestätigt die Freigabe.
-6. Für den Autostart in **Systemeinstellungen → Allgemein → Anmeldeobjekte → Bei der Anmeldung öffnen** die installierte App hinzufügen. Der Autostart öffnet die App. Nach dem Einschalten des Senders bleibt **Connect Mic 2** nötig.
+## Send the second take
 
-Beim ersten Test ein leeres TextEdit-Dokument verwenden. **Record** drücken, einen Satz sprechen, **Record** erneut drücken, den Text abwarten und kurz **Power** drücken. Das sollte die letzte Bearbeitung zurücknehmen. Im Terminal vor **Link** den Text prüfen, da Return dort einen Befehl ausführen kann.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/controls.png">
+    <img src="assets/readme/controls.gif" width="100%" alt="Illustrated demo. Record dictates a first draft in German. Power undoes it. Record captures a better question. Link presses Return after review.">
+  </picture>
+</p>
 
-## Bedienung
+<p align="center">
+  <sub>Illustrated demo &nbsp;·&nbsp; Translated from German</sub><br>
+  <s>Write me a keynote.</s> &nbsp; → &nbsp; <strong>How do I wake up 800 people before their first coffee?</strong>
+</p>
 
-| Kurzer Tastendruck | Use in apps | Collect |
-| --- | --- | --- |
-| Record | Diktat starten und stoppen | Einen Punkt aufnehmen |
-| Link | Nach Prüfung Return auslösen | Nummerierte Liste einfügen, ohne Return |
-| Power | Letzte Bearbeitung zurücknehmen oder laufendes Diktat abbrechen | Letzten Punkt zurücknehmen |
+| Tap | Default action in **Use in apps** |
+| :--- | :--- |
+| <kbd>Record</kbd> | Tap to talk. Tap again to paste in the field under your pointer or at the active cursor. |
+| <kbd>Link</kbd> | Press Return after review. That usually sends a chat or starts a new line in a document. |
+| <kbd>Power</kbd> | Cancel a take in progress or undo the last edit in the focused app with ⌘Z. |
 
-**Customize buttons** ändert die Belegung. **Statistics** zeigt lokale Tageswerte und Zeiträume. **Show in menu bar** lässt das Menüleistensymbol ausblenden. Über das Dock lässt sich das Hauptfenster wieder öffnen. Die Akkuanzeige bleibt im Fenster sichtbar.
+**You get the last word.** Stopping a recording never presses Return. Prefer to send from your keyboard? Choose **Send → Off**.
 
-Bei einer Bluetooth-Störung mit der Meldung **MTU 666** den Sender ausschalten, fünf Sekunden warten und erneut verbinden. Die ausführliche Anleitung liegt auch in der App unter **Quick guide**.
+## Give Codex the whole tour
 
-## Wiederaufbau aus den Quellen
+Switch to **Collect** and talk your way through a prototype. Record one thought at a time as you move between screens. Back in Codex, click the prompt box and tap **Link** once.
 
-Der Quellstand enthält die Dateien aus dem Quellarchiv der installierten App sowie den für den Build nötigen TinyASR-Code, die komprimierten Modelle und das App-Symbol. Es sind keine Git-Submodule und keine zusätzlichen Modell-Downloads für TinyASR erforderlich.
+> 1. On mobile, the keyboard covers the Continue button.
+> 2. Going back wipes the email address I just typed.
+> 3. Fix both and test the whole signup flow on a narrow screen.
 
-Für den Build werden Apple Silicon, macOS, die Apple Command Line Tools mit Swift sowie Rust mit Cargo ab 1.87 benötigt. Getestete Entwicklungsumgebung war ein M4 Max mit Swift 6.1.2. In einem Terminal im ausgecheckten Projektverzeichnis ausführen.
+You supply the lines. Mic Remote numbers them. In Collect, **Link** pastes the whole list without pressing Return. **Power** drops the last point. Notes stay in memory until you clear them or quit.
+
+[Steal the prompts for product reviews, research, and live talks (DE) →](Mit-dem-Mikro-arbeiten.md)
+
+## Quick start
+
+1. **Install.** [Download the Mac app](https://github.com/jenstools/dji-mic-remote/releases/download/v1.5/Mic-Remote-1.5-macOS-arm64.zip), unzip it, and drag **Mic Remote.app** into **Applications**. This build is locally signed. If macOS blocks it, [build it locally](#build-from-source).
+2. **Pair the transmitter.** Leave the receiver off and the USB cable unplugged. If the light is green, hold **Record** for three seconds. Hold **Link** for two seconds until blue flashes quickly. Pair **DJI-MIC2** in your Mac’s Bluetooth settings. Solid blue means connected.
+3. **Connect the buttons.** Open Mic Remote, click **Connect Mic 2**, allow Bluetooth, and wait for **Controls ready**. Choose **Dictation → TinyASR · DE** for German. Try **Practice** first. **Link** clears the sample inside the app.
+4. **Try the real thing.** Allow Mic Remote in **System Settings → Privacy & Security → Accessibility** so it can paste and issue shortcuts. Select **Use in apps**, click into a blank TextEdit document, and dictate a sentence. Try **Power** to undo.
+
+> [!IMPORTANT]
+> In a terminal, **Link** can run a command. Keep the intended pane focused and check the single-line paste first. **Undo** cannot recall a message or reverse a command.
+
+## Make it yours
+
+<img src="assets/readme/features.svg" width="100%" alt="Custom shortcuts, weekly usage charts, and transmitter battery alerts.">
+
+<details>
+<summary><strong>Remap the hardware</strong> · Shortcuts, redo, and new lines</summary>
+
+Open **Customize buttons** and pick an action for each button. Try **New line** on Link to dictate a longer message in paragraphs. Or assign **Shortcut → ⌘F** to Power to open Find in your editor. **Reset defaults** restores the original layout.
+
+Use the **Send** menu for Return, ⌘ Return, or ⌃ Return. Collect pauses custom shortcuts and New line. Holding Power still turns off the transmitter.
+
+</details>
+
+<details>
+<summary><strong>Dictate in another language</strong> · Whisper and FluidVoice</summary>
+
+**TinyASR · DE** runs on your Mac with the German model bundled in the app. It transcribes after you stop recording. Keep each take under three minutes.
+
+For automatic language detection, choose **Local Whisper** with a multilingual model. **Whisper · DE** fixes the language to German. Both need `/opt/homebrew/bin/whisper-cli` and a model at a [supported path](MicBridge/Sources/MicRemote/LocalSpeech.swift). German Whisper can also retry an empty TinyASR result when installed.
+
+**FluidVoice** is optional. Set its input to **BlackHole 2ch**, its dictation shortcut to left Shift + left Option, and its press style to **Automatic (Both)**. Select **FluidVoice** in Mic Remote and focus your editor before starting. FluidVoice handles transcription, insertion, and history under its own settings. Other apps using the same loopback can hear that audio.
+
+</details>
+
+<details>
+<summary><strong>Stay out of the way</strong> · Login, battery, and the menu bar</summary>
+
+Add **Mic Remote** in **System Settings → General → Login Items → Open at Login**. Click **Connect Mic 2** when your transmitter is ready.
+
+Hide the icon with **Show in menu bar**. The buttons keep working. Click the Dock icon to bring the window back. The battery badge refreshes every two minutes while connected. Click it for a fresh reading. Orange means 20% or less, red means 10% or less.
+
+</details>
+
+<details>
+<summary><strong>See your week in words</strong> · Local processing and statistics</summary>
+
+**Statistics** shows words, dictations, recording time, speaking pace, and button presses. Choose today, seven days, 30 days, or all time. Explore totals by target or model. Pause counting or reset the totals whenever you like.
+
+Local dictation runs on your Mac. Mic Remote saves daily totals without audio, transcripts, or window titles. The destination app handles text once inserted. If insertion fails, the draft may replace your clipboard so you can paste with ⌘V. Check the target before pasting.
+
+</details>
+
+<details>
+<summary><strong>Get the mic talking again</strong> · Pairing, firmware, and missing text</summary>
+
+- **No button events?** Keep the Mac’s usual speakers and input selected. Close Sound settings. Check for **Controls ready** in Mic Remote, even if Bluetooth already shows a connection.
+- **MTU 666?** Turn off the transmitter, wait five seconds, turn it on, then reconnect.
+- **Different firmware?** Separate Record and Link presses were tested on **04.05.02.31**. Other versions may offer experimental Link-only control. Tap to start, tap to stop, then tap again within the eight-second review window to send.
+- **No text?** Look for **Accessibility allowed**. Keep the editor focused until the draft appears. Secure fields are excluded. Check the clipboard if the app reports a fallback.
+
+See the in-app **Quick guide** or the [full German recovery guide](README.de.md).
+
+</details>
+
+## Build from source
+
+On an Apple silicon Mac, install the Apple Command Line Tools with Swift and Rust 1.87+ with Cargo. From the repository root, run these two commands.
 
 ```bash
 ./test.command
 ./build.command
 ```
 
-Der zweite Befehl erstellt ein neues App-Paket unter `dist/restore.XXXXXXXX/Mic Remote.app` und zeigt den genauen Pfad. Die installierte Version bleibt dabei unberührt. Für diesen Weg sind die Swift-Quellen unter [MicBridge/Sources/MicRemote](MicBridge/Sources/MicRemote), die [Tests](MicBridge/Tests/MicRemoteTests) und die Ressourcen im Repository maßgeblich. Das mitgelieferte Skript `MicBridge/build-remote.sh` allein würde standardmäßig nach /Applications schreiben. Das Startskript auf oberster Ebene wählt stattdessen einen separaten Ausgabeordner.
+The first runs the [tests](MicBridge/Tests/MicRemoteTests) and checks the compressed models. The second prints a fresh path under `dist/restore.XXXXXXXX/Mic Remote.app`. Your installed app stays untouched. The [Swift app](MicBridge/Sources/MicRemote), [TinyASR](TinyASR), and German model are included.
 
-## Umfang des Backups
+<details>
+<summary><strong>Restore a Mac or inspect the dependencies</strong> · Backup scope and credits</summary>
 
-- Der Release enthält die installierte App 1.5 mit TinyASR, Spracherkennung für Deutsch, Hilfetexten und Lizenzen. Die Prüfsumme für das ZIP steht im Release unter **SHA256SUMS.txt**.
-- Optionales **Whisper** nutzt ein separat installiertes `/opt/homebrew/bin/whisper-cli` und eine lokale Modelldatei. Die [unterstützten Pfade](MicBridge/Sources/MicRemote/LocalSpeech.swift) stehen im Quellcode. **FluidVoice** benötigt eine eigene Installation und Konfiguration mit BlackHole 2ch. Diese externen Installationen gehören nicht zum Backup.
-- Freigaben, Bluetooth-Kopplung, Autostart, geänderte Tastenbelegungen, weitere persönliche Einstellungen und Nutzungsstatistiken bleiben auf dem jeweiligen Mac. Es werden keine persönlichen Audioaufnahmen, Diktate oder Diagnosedaten mitgesichert.
-- Das optionale Werkzeug [tools/routes.swift](tools/routes.swift) zeigt die Audiogeräte an. Mit `--restore` würde es ausschließlich DJI-Standardgeräte auf die ursprünglich verwendeten Geräte RØDE NT1 5th Gen und MacBook Pro-Lautsprecher umstellen, sofern diese eindeutig verfügbar sind. Die App startet es nicht.
-- Dieses Repository sichert einen Versionsstand. Spätere Änderungen müssen erneut mit Git übertragen werden. Ein neuer App-Release erfordert ein neu gepacktes ZIP und eine neue Prüfsumme.
+The [v1.5 release](https://github.com/jenstools/dji-mic-remote/releases/tag/v1.5) includes the app and `SHA256SUMS.txt`. Pairing, permissions, login items, button settings, and usage totals stay on the original Mac. Whisper and FluidVoice require separate installation. The [German guide](README.de.md) covers recovery and what the backup includes.
 
-## Herkunft und Lizenzen
+Mic Remote is an independent Mac app built with [DJI-Mic-Bridge](https://github.com/conradwhitmore/DJI-Mic-Bridge/tree/71d5ab88043ef87fb64f71b503ad8e1de511adeb) ([MIT](MicBridge/LICENSE), [notices](MicBridge/THIRD_PARTY_NOTICES.md)), [Google liblc3](MicBridge/Vendor/liblc3/UPSTREAM.md) ([Apache 2.0](MicBridge/Vendor/liblc3/LICENSE)), [TinyASR](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84) ([Apache 2.0](TinyASR/LICENSE)), and [Silero VAD](MicBridge/Resources/MicRemote/Silero-LICENSE.txt) (MIT).
 
-- [DJI-Mic-Bridge](https://github.com/conradwhitmore/DJI-Mic-Bridge/tree/71d5ab88043ef87fb64f71b503ad8e1de511adeb) mit zusätzlichem MicRemote-Target. [MIT-Lizenz](MicBridge/LICENSE) und [Hinweise des Ursprungsprojekts](MicBridge/THIRD_PARTY_NOTICES.md). Der eigenständige HAL-Treiber des Ursprungsprojekts ist kein Bestandteil dieses Builds.
-- [Google liblc3](MicBridge/Vendor/liblc3/UPSTREAM.md) mit [Apache-2.0-Lizenz](MicBridge/Vendor/liblc3/LICENSE).
-- [TinyASR](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84) mit dem Sprachpaket fr-de, [Apache-2.0-Lizenz](TinyASR/LICENSE) und [Silero VAD unter MIT](MicBridge/Resources/MicRemote/Silero-LICENSE.txt).
+</details>
